@@ -1,0 +1,14 @@
+ClimbCompare HEVC compatibility runtime (unmodified third-party binaries)
+
+@ffmpeg/ffmpeg 0.12.15: MIT, Copyright 2019 Jerome Wu.
+See wrapper-LICENSE.txt.
+@ffmpeg/core 0.12.10: GPL-2.0-or-later.
+See core-LICENSE.txt. Includes FFmpeg, x264 and other upstream components.
+Source and build scripts: https://github.com/ffmpegwasm/ffmpeg.wasm
+FFmpeg sources: https://github.com/ffmpegwasm/FFmpeg
+Project: https://ffmpegwasm.netlify.app/
+Package lock and reproduction metadata: work/hevc-tools/package-lock.json
+
+The native browser decoder is used first. This optional runtime generates a
+local silent H.264 working copy if a browser cannot display HEVC video. It
+runs in a worker on the user's device. Original files are never overwritten.
