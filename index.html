@@ -23,7 +23,9 @@
   <img class="mark" src="icon-hold.png" width="44" height="44" alt="">
   <div><h1>ClimbCompare</h1><span id="offline">Preparing offline use…</span></div>
   <button id="restore"><svg aria-hidden="true"><use href="#folder"/></svg>Open session</button>
+  <button id="checkUpdate">Check for update</button>
 </header>
+<p id="versionFeedback" role="status"></p>
 <div id="updateBox" hidden role="status">
   <span id="updateText">Downloading update…</span>
   <progress id="updateProgress" max="6" value="0" aria-label="App update progress"></progress>
@@ -220,7 +222,7 @@
   <input hidden id="timingFile" type="file" accept=".json,application/json">
   <output id="timingMessage" aria-live="polite"></output>
 </section>
-<footer><span>ClimbCompare · v50</span><button id="checkUpdate">Check for update</button><div id="versionFeedback"></div></footer>
+<footer>ClimbCompare · v51</footer>
 <dialog class="area-dialog" id="manual" aria-labelledby="manualTitle">
   <div class="heading"><h2 id="manualTitle">Four points</h2><span id="manualStep"></span></div>
   <div class="drawing" id="manualStage"></div>
