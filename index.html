@@ -1,1 +1,237 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#152a29"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-hold.png"><link rel="stylesheet" href="style.css"><title>ClimbCompare</title></head><body><header><img class="mark" src="icon-hold.png" width="54" height="54" alt=""><div><h1>ClimbCompare</h1></div><span id="offline">Preparing offline use…</span></header><div id="updateBox" hidden role="status"><span id="updateText">Downloading update…</span><progress id="updateProgress" max="6" value="0" aria-label="App update progress"></progress><button id="reloadUpdate" hidden>Open updated version</button></div><main><section class="card"><div class="heading"><h2>Your clips</h2><button id="restore">Open saved session</button></div><div class="clips"><article><label class="file">Choose reference A<input id="fileA" type="file" accept="video/*"></label><div class="source"><video id="videoA" muted playsinline preload="metadata"></video><canvas id="pointsA"></canvas></div><div id="loadBoxA" class="clip-load" hidden><p id="loadMessageA" role="status"></p><button type="button" id="loadActionA" hidden>Retry clip</button> <button type="button" id="loadCopyA" hidden>Make playback copy</button> <button type="button" id="loadCancelA" hidden>Cancel</button></div><div class="seek"><input id="seekA" type="range" min="0" max="1" step="0.01" value="0" aria-label="Reference position"><output id="timeA">0:00</output></div><div class="fine-sync"><div class="fine-heading"><span>Fine tune</span><output id="frameLabelA">Choose a clip first</output></div><div class="frame-controls"><button type="button" data-step-clip="0" data-step="-1" aria-label="Previous frame in clip A">−1 frame</button><input id="fineA" type="range" min="0" max="1" step="0.001" value="0" aria-label="Fine position for clip A"><button type="button" data-step-clip="0" data-step="1" aria-label="Next frame in clip A">+1 frame</button></div></div><button id="anchorA">Set sync point A</button><span id="labelA" class="hint">No sync point</span><button id="markMoveA" type="button">Mark move 1 · A</button><button id="backgroundA">Set background A</button><span id="backgroundLabelA" class="hint">No background set</span><img id="backgroundPreviewA" class="background-preview" alt="Chosen wall reference A" hidden></article><article><label class="file">Choose comparison B<input id="fileB" type="file" accept="video/*"></label><div class="source"><video id="videoB" muted playsinline preload="metadata"></video><canvas id="pointsB"></canvas></div><div id="loadBoxB" class="clip-load" hidden><p id="loadMessageB" role="status"></p><button type="button" id="loadActionB" hidden>Retry clip</button> <button type="button" id="loadCopyB" hidden>Make playback copy</button> <button type="button" id="loadCancelB" hidden>Cancel</button></div><div class="seek"><input id="seekB" type="range" min="0" max="1" step="0.01" value="0" aria-label="Comparison position"><output id="timeB">0:00</output></div><div class="fine-sync"><div class="fine-heading"><span>Fine tune</span><output id="frameLabelB">Choose a clip first</output></div><div class="frame-controls"><button type="button" data-step-clip="1" data-step="-1" aria-label="Previous frame in clip B">−1 frame</button><input id="fineB" type="range" min="0" max="1" step="0.001" value="0" aria-label="Fine position for clip B"><button type="button" data-step-clip="1" data-step="1" aria-label="Next frame in clip B">+1 frame</button></div></div><button id="anchorB">Set sync point B</button><span id="labelB" class="hint">No sync point</span><button id="markMoveB" type="button">Mark move 1 · B</button><button id="backgroundB">Set background B</button><span id="backgroundLabelB" class="hint">No background set</span><img id="backgroundPreviewB" class="background-preview" alt="Chosen wall reference B" hidden></article></div><details id="moveSync" class="move-sync"><summary>Move-by-move sync <span id="moveCount"></span></summary><p class="hint">Mark each move’s start in both clips. Add a finish marker in both to compare the last move.</p><label><input id="useMoves" type="checkbox" checked> Use paired move markers</label><div class="controls"><button id="suggestMoves" type="button">Suggest move timings</button><button id="cancelSuggestions" type="button" hidden>Cancel scan</button></div><p class="hint">Tap a time to edit. + inserts a move. × removes it.</p><p id="moveMessage" class="hint" role="status"></p><div id="moveRows"></div></details></section><section class="card"><div class="heading"><h2>Compare</h2><select id="mode" aria-label="Comparison view"><option value="overlay">Overlay</option><option value="side">Side by side</option><option value="aligned">Aligned B</option></select></div><div class="controls"><select id="sideFraming" aria-label="Side-by-side framing" hidden><option value="shared">Aligned · shared crop</option><option value="original">Original · no wall alignment</option></select></div><p id="sideFramingHint" class="hint" hidden>Showing original framing until the clips have enough aligned overlap.</p><div class="preview"><canvas id="screen" width="640" height="360"></canvas><p id="empty">Add two clips to begin</p></div><div class="seek"><input id="timeline" type="range" min="0" max="1" value="0" step="0.01" aria-label="Linked position"><output id="clock">0:00</output></div><p id="movePlayback" class="hint" hidden></p><div class="controls"><button id="play" class="primary">Play</button><select id="speed" aria-label="Playback speed"><option value="0.25">¼ speed</option><option value="0.5">½ speed</option><option value="1" selected>Normal speed</option><option value="2">2× speed</option></select><label><input id="motionTint" type="checkbox">Red / blue motion</label><label><input id="timingLabels" type="checkbox" checked> Lead timer</label><select id="timerCorner" aria-label="Timer corner"><option value="top-left">Timer top left</option><option value="top-right">Timer top right</option><option value="bottom-left">Timer bottom left</option><option value="bottom-right">Timer bottom right</option></select><label>Tint threshold <input id="motionSensitivity" aria-label="Motion tint threshold" type="range" min="0.03" max="0.35" step="0.01" value="0.12"></label><label>Blend <input id="blend" type="range" min="0" max="1" value="0.5" step="0.01"></label></div></section><section class="card"><div class="heading"><h2>Match the wall</h2><button id="autoAlign" class="primary">Auto align</button></div><div class="controls" style="margin-top:12px"><label>Alignment interval <input id="cameraInterval" type="range" min="0.125" max="1" step="0.125" value="0.25"> <output id="cameraIntervalValue" for="cameraInterval">0.25 s</output></label><button id="chooseArea">Choose alignment area</button><label><input id="useFocus" type="checkbox">Moving climber focus</label><button id="setFocus">Set focus here</button><button id="clearFocus">Clear focus</button><label>Focus interval <select id="focusInterval"><option value="0.5" selected>0.5 s</option><option value="1">1 s</option><option value="2">2 s</option></select></label><button id="trackCamera">Track camera movement</button><button id="cancelCamera" hidden>Cancel tracking</button><button id="refineFit">Refine fit</button><button id="undoRefine" hidden>Undo refinement</button><button id="cancelRefine" hidden>Cancel refinement</button><button id="align">Use four points</button></div><p id="cameraStatus" class="hint" role="status"></p><label class="camera-toggle"><input id="useCameraTrack" type="checkbox" checked> Use analysed camera tracking</label><p id="cameraWarning" class="hint" hidden>Camera tracking is estimated here. Check this section before exporting.</p><p id="alignmentHelp" class="hint"></p><div class="controls"><button id="reset">Reset alignment</button><label>Horizontal <input id="dx" type="range" min="-0.3" max="0.3" value="0" step="0.001"></label><label>Vertical <input id="dy" type="range" min="-0.3" max="0.3" value="0" step="0.001"></label></div></section><section class="card"><div class="heading"><h2>Keep your comparison</h2></div><div class="controls"><button id="backupTimings">Export timings</button><button id="importTimings">Import timings</button><input hidden id="timingFile" type="file" accept=".json,application/json"><output id="timingMessage" aria-live="polite"></output><button id="save" class="primary">Save on this phone</button><button id="export">Export video</button><label class="export-start"><input id="exportFromSync" type="checkbox">Start export at sync point</label><progress id="exportProgress" max="100" value="0" hidden aria-label="Video export progress"></progress><button id="cancel" hidden>Cancel export</button></div><p class="hint">Keep the app open until export finishes.</p><a id="download" hidden>Download file</a><button id="share" class="primary" hidden>Save video to Photos</button><p id="status" role="status"></p></section></main><footer>ClimbCompare · Phone edition · Offline after installation · v49 <button type="button" id="checkUpdate">Check for update</button></footer><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#0e1918">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-hold.png">
+  <link rel="stylesheet" href="style.css">
+  <title>ClimbCompare</title>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="symbols">
+  <symbol id="addClip" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="m17 10 5-3v10l-5-3M6.5 12h6m-3-3v6"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1M3 18l2-6h17l-2 7a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="switchClip" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m5 12H4l4 4"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+  <symbol id="videoOut" viewBox="0 0 24 24"><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5M12 15V3m-5 5 5-5 5 5"/></symbol>
+</svg>
+<header>
+  <img class="mark" src="icon-hold.png" width="44" height="44" alt="">
+  <div><h1>ClimbCompare</h1><span id="offline">Preparing offline use…</span></div>
+  <button id="restore"><svg aria-hidden="true"><use href="#folder"/></svg>Open session</button>
+</header>
+<div id="updateBox" hidden role="status">
+  <span id="updateText">Downloading update…</span>
+  <progress id="updateProgress" max="6" value="0" aria-label="App update progress"></progress>
+  <button id="reloadUpdate" hidden>Open updated version</button>
+</div>
+<main>
+  <div class="editor">
+    <section class="card inputs" aria-label="Source clips" id="sources">
+      <h2 id="startTitle">Choose two clips</h2>
+      <div class="clips">
+        <article id="clipA" aria-label="Clip A">
+          <label class="file">
+            <span class="badge">A</span>
+            <svg aria-hidden="true" class="add"><use href="#addClip"/></svg>
+            <span id="nameA" class="filename">Reference</span>
+            <svg aria-hidden="true" class="swap"><use href="#switchClip"/></svg>
+            <input id="fileA" type="file" accept="video/*" aria-label="Choose clip A">
+          </label>
+          <div id="loadBoxA" class="clip-load" hidden>
+            <p id="loadMessageA" role="status"></p>
+            <button id="loadActionA" hidden>Retry clip</button>
+            <button id="loadCopyA" hidden>Make playback copy</button>
+            <button id="loadCancelA" hidden>Cancel</button>
+          </div>
+          <div class="source"><video id="videoA" muted playsinline preload="metadata"></video><canvas id="pointsA"></canvas></div>
+          <div class="seek">
+            <input id="seekA" type="range" min="0" max="1" step="0.01" value="0" aria-label="Clip A position">
+            <output id="timeA">0:00.000</output>
+          </div>
+          <div class="fine-sync">
+            <output id="frameLabelA"></output>
+            <div class="frame-controls">
+              <button data-step-clip="0" data-step="-1" aria-label="Previous frame in clip A">−1</button>
+              <input id="fineA" type="range" min="0" max="1" step="0.001" value="0" aria-label="Fine position for clip A">
+              <button data-step-clip="0" data-step="1" aria-label="Next frame in clip A">+1</button>
+            </div>
+          </div>
+          <button id="markMoveA" class="primary mark-move">Mark move 1 · A</button>
+          <button id="anchorA" class="anchor"><span id="labelA">Set sync A</span></button>
+        </article>
+        <article id="clipB" aria-label="Clip B">
+          <label class="file">
+            <span class="badge">B</span>
+            <svg aria-hidden="true" class="add"><use href="#addClip"/></svg>
+            <span id="nameB" class="filename">Comparison</span>
+            <svg aria-hidden="true" class="swap"><use href="#switchClip"/></svg>
+            <input id="fileB" type="file" accept="video/*" aria-label="Choose clip B">
+          </label>
+          <div id="loadBoxB" class="clip-load" hidden>
+            <p id="loadMessageB" role="status"></p>
+            <button id="loadActionB" hidden>Retry clip</button>
+            <button id="loadCopyB" hidden>Make playback copy</button>
+            <button id="loadCancelB" hidden>Cancel</button>
+          </div>
+          <div class="source"><video id="videoB" muted playsinline preload="metadata"></video><canvas id="pointsB"></canvas></div>
+          <div class="seek">
+            <input id="seekB" type="range" min="0" max="1" step="0.01" value="0" aria-label="Clip B position">
+            <output id="timeB">0:00.000</output>
+          </div>
+          <div class="fine-sync">
+            <output id="frameLabelB"></output>
+            <div class="frame-controls">
+              <button data-step-clip="1" data-step="-1" aria-label="Previous frame in clip B">−1</button>
+              <input id="fineB" type="range" min="0" max="1" step="0.001" value="0" aria-label="Fine position for clip B">
+              <button data-step-clip="1" data-step="1" aria-label="Next frame in clip B">+1</button>
+            </div>
+          </div>
+          <button id="markMoveB" class="primary mark-move">Mark move 1 · B</button>
+          <button id="anchorB" class="anchor"><span id="labelB">Set sync B</span></button>
+        </article>
+      </div>
+      <div class="pair-tools">
+        <div id="clipFeedback"><p id="status" role="status"></p></div>
+        <button id="suggestMoves" hidden>Suggest moves</button>
+        <button id="cancelSuggestions" hidden>Cancel scan</button>
+        <a href="#compare" class="jump" hidden>Preview <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <details id="moveSync" class="move-sync" hidden>
+        <summary>Moves <span id="moveCount"></span></summary>
+        <div class="move-options">
+          <label><input id="useMoves" type="checkbox" checked>Sync by move</label>
+          <span id="moveState" aria-live="polite"></span>
+        </div>
+        <p class="hint" id="moveHint">Tap a time to edit. Mark the finish to time the last move.</p>
+        <div id="moveRows"></div>
+      </details>
+      <div class="move-feedback">
+        <p id="moveMessage" class="hint" role="status"></p>
+        <button id="undoMove" hidden>Undo</button>
+      </div>
+      <details id="tintPanel" hidden>
+        <summary>Motion tint <span id="tintState"></span></summary>
+        <p class="hint">Use a clear wall frame for each clip you want to tint.</p>
+        <div class="backgrounds">
+          <div>
+            <button id="backgroundA">Set background A</button>
+            <span id="backgroundLabelA" class="hint"></span>
+            <img id="backgroundPreviewA" class="background-preview" alt="Chosen wall reference A" hidden>
+          </div>
+          <div>
+            <button id="backgroundB">Set background B</button>
+            <span id="backgroundLabelB" class="hint"></span>
+            <img id="backgroundPreviewB" class="background-preview" alt="Chosen wall reference B" hidden>
+          </div>
+        </div>
+        <div class="controls">
+          <label><input id="motionTint" type="checkbox">Red / blue</label>
+          <label>Threshold <input id="motionSensitivity" aria-label="Motion tint threshold" type="range" min="0.03" max="0.35" step="0.01" value="0.12"></label>
+        </div>
+        <div id="tintFeedback"></div>
+      </details>
+    </section>
+
+    <section class="card wall" id="wall" hidden>
+      <div class="heading"><h2>Alignment</h2><span id="fitState"></span></div>
+      <p id="alignmentHelp" class="hint" role="status"></p>
+      <div class="align-options">
+        <button id="autoAlign">Auto align</button>
+        <button id="chooseArea">Choose area</button>
+        <button id="align" aria-label="Align manually with four points">Four points</button>
+      </div>
+      <div id="alignFeedback"></div>
+      <div class="track-row">
+        <button id="trackCamera">Track camera</button>
+        <button id="cancelCamera" hidden>Cancel tracking</button>
+        <label id="focusToggle"><input id="useFocus" type="checkbox">Climber focus</label>
+      </div>
+      <p id="cameraStatus" class="hint" role="status"></p>
+      <label class="camera-toggle" hidden><input id="useCameraTrack" type="checkbox" checked>Use camera tracking</label>
+      <details id="trackSettings">
+        <summary>Tracking settings <span id="intervalSummary"></span></summary>
+        <div class="controls">
+          <label id="wallInterval">Wall interval <input id="cameraInterval" type="range" min="0.125" max="1" step="0.125" value="0.25"><output id="cameraIntervalValue" for="cameraInterval">0.25 s</output></label>
+          <label id="ovalInterval">Focus interval <select id="focusInterval"><option value="0.5" selected>0.5 s</option><option value="1">1 s</option><option value="2">2 s</option></select></label>
+          <button id="setFocus">Set focus here</button><button id="clearFocus">Clear focus</button>
+        </div>
+      </details>
+      <details id="fineAlignment">
+        <summary>Refine &amp; adjust</summary>
+        <div class="controls">
+          <button id="refineFit">Refine fit</button>
+          <button id="undoRefine" hidden>Undo refinement</button>
+          <button id="cancelRefine" hidden>Cancel refinement</button>
+          <button id="reset">Reset alignment</button>
+        </div>
+        <div class="controls offsets">
+          <label>Horizontal <input id="dx" type="range" min="-0.3" max="0.3" value="0" step="0.001"></label>
+          <label>Vertical <input id="dy" type="range" min="-0.3" max="0.3" value="0" step="0.001"></label>
+        </div>
+      </details>
+    </section>
+  </div>
+  <section class="card comparison" id="compare" hidden>
+    <div class="heading"><h2>Preview</h2>
+      <select id="mode" aria-label="Comparison view"><option value="overlay">Overlay</option><option value="side">Side by side</option><option value="aligned">Aligned B</option></select>
+    </div>
+    <select id="sideFraming" aria-label="Side-by-side framing" hidden><option value="shared">Aligned · shared crop</option><option value="original">Original · no wall alignment</option></select>
+    <p id="sideFramingHint" class="hint" hidden>Not enough overlap. Showing original framing.</p>
+    <div class="preview"><canvas id="screen" width="640" height="360"></canvas><p id="empty">Open both clips to preview</p></div>
+    <div class="seek">
+      <input id="timeline" type="range" min="0" max="1" value="0" step="0.01" aria-label="Linked position">
+      <output id="clock">0:00</output>
+    </div>
+    <div class="transport">
+      <button id="play" class="primary">Play</button>
+      <select id="speed" aria-label="Playback speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+      <button id="export"><svg aria-hidden="true"><use href="#videoOut"/></svg>Export video</button>
+      <button id="cancel" hidden>Cancel export</button>
+    </div>
+    <div id="exportResult">
+      <progress id="exportProgress" max="100" value="0" hidden aria-label="Video export progress"></progress>
+      <div id="outputFeedback"></div>
+      <a id="download" hidden>Download MP4</a>
+      <button id="share" class="primary" hidden>Save to Photos</button>
+    </div>
+    <p id="cameraWarning" class="hint" hidden>Tracking estimated here. Check the alignment before export.</p>
+    <div class="controls preview-options">
+      <label id="blendControl">Blend <input id="blend" type="range" min="0" max="1" value="0.5" step="0.01"></label>
+      <span id="movePlayback" hidden></span>
+    </div>
+    <div class="controls" id="timerTools">
+      <label><input id="timingLabels" type="checkbox" checked>Lead timer</label>
+      <select id="timerCorner" aria-label="Timer corner"><option value="top-left">Top left</option><option value="top-right">Top right</option><option value="bottom-left">Bottom left</option><option value="bottom-right">Bottom right</option></select>
+    </div>
+    <div class="controls bottom-row">
+      <label><input id="exportFromSync" type="checkbox">Start export at sync</label>
+      <button id="save">Save session</button>
+    </div>
+  </section>
+</main>
+<section class="library" aria-label="Move timing backups">
+  <button id="backupTimings">Export timings</button>
+  <button id="importTimings">Import timings</button>
+  <input hidden id="timingFile" type="file" accept=".json,application/json">
+  <output id="timingMessage" aria-live="polite"></output>
+</section>
+<footer><span>ClimbCompare · v50</span><button id="checkUpdate">Check for update</button><div id="versionFeedback"></div></footer>
+<dialog class="area-dialog" id="manual" aria-labelledby="manualTitle">
+  <div class="heading"><h2 id="manualTitle">Four points</h2><span id="manualStep"></span></div>
+  <div class="drawing" id="manualStage"></div>
+  <div class="dialog-controls">
+    <p class="hint" id="manualHelp" role="status">Tap four holds in the same order in both clips.</p>
+    <div class="sides">
+      <button id="manualA">Clip A</button><button id="manualB">Clip B</button>
+      <button id="undoPoint">Undo</button><button id="cancelPoints">Cancel</button>
+    </div>
+  </div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
